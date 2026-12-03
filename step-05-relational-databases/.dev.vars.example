@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local development with `wrangler dev` and `npm run db:migrate`.
+# Never commit .dev.vars or real secrets.
+BETTER_AUTH_SECRET=replace-with-32-plus-char-random-secret
+# Neon Postgres connection string for your dev branch (e.g. step-05-dev locally, step-05 in Cloudflare secrets):
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/neondb?sslmode=require
+# Optional in local dev; recommended in production to pin canonical issuer/resource URL:
+# BETTER_AUTH_URL=https://learn-mcp-step-05.<your-subdomain>.workers.dev

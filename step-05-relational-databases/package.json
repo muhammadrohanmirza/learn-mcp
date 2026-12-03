@@ -1,0 +1,41 @@
+{
+  "name": "learn-mcp-step-05",
+  "version": "1.0.0",
+  "description": "Step 05: Relational Databases and Normal Forms with Neon",
+  "main": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "typecheck": "wrangler types && tsc",
+    "test": "vitest run",
+    "db:migrate": "node scripts/migrate.ts",
+    "db:seed": "node scripts/seed-org.ts",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.29",
+    "@better-auth/mcp": "1.7.29",
+    "@better-auth/oauth-provider": "1.7.29",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@neondatabase/serverless": "1.2.2",
+    "agents": "^0.34.1",
+    "better-auth": "1.7.29",
+    "kysely": "0.29.9",
+    "kysely-d1": "0.4.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.23.0",
+    "@cloudflare/workers-types": "^5.20261123.1",
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.168.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261123.1": true,
+    "core-js-pure@3.51.0": true
+  }
+}
