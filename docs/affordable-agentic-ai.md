@@ -4,6 +4,8 @@
 
 > [!NOTE]
 > **How this fits the bootcamp.** This bootcamp is standardized on Claude Code in Claude Desktop, which needs a paid Claude plan (see [What it costs](../README.md#what-it-costs)). This guide helps you keep your wider AI spending low: what is free, what is worth paying for, and how to compare the options before you buy. The prices, plans and models below change often, so check each provider's live pricing before you pay.
+>
+> **A route that worked.** [The Quratulain Zero-Cost AI Workflow](quratulain-zero-cost-ai-workflow.md) is how the first learner to complete this bootcamp did it for $0 of new spending with OpenCode's free models, and what free cost her in time.
 
 ## Executive summary
 
