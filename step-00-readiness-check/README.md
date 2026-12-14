@@ -59,7 +59,7 @@ You pass if you can find both on your fork's GitHub page: the commit in the comm
 
 **Test.** Open a terminal (Terminal on macOS, PowerShell on Windows) and move into your fork's folder with `cd`. (In GitHub Desktop, **Repository → Open in Terminal**, or **Open in Command Prompt** on Windows, opens one already in that folder, but try `cd` yourself first.) Then:
 
-1. Run `node --version`, `npm --version`, `git --version` and `npx wrangler --version`. Each should print a version number (Claude uses `git` to read your changes, so install Git even though you use GitHub Desktop), and Node.js must be **version 24 or later**. The first time, `npx` asks to download Wrangler (`Ok to proceed? (y)`): that is normal, so answer `y`. If a command fails, read the error and say what is missing.
+1. Run `node --version`, `npm --version` and `git --version`. Each should print a version number (Claude uses `git` to read your changes, so install Git even though you use GitHub Desktop), and Node.js must be **the current Node 24 LTS, 24.22.1 or later** (the MCP Inspector refuses to start on older 24.x releases). If a command fails, read the error and say what is missing. The Cloudflare CLI, `cf`, is the one tool you won't run yourself: in this bootcamp Claude runs it for you ([Let Claude Run the Cloudflare CLI](../docs/cloudflare-cli-with-your-agent.md)). Check it once from your Claude project with: *"Run npx cf --version in my fork's folder, tell me what it printed, and explain what cf is for in this bootcamp."*
 2. Set an environment variable and read it back: `export STOCKROOM_ENV=dev` then `echo $STOCKROOM_ENV` on macOS or Linux, or `$env:STOCKROOM_ENV = "dev"` then `echo $env:STOCKROOM_ENV` in PowerShell. You should see `dev`. Then open a new terminal window and run the `echo` again. Say why it now prints nothing.
 
 **If not, study these book sections, then take the test again:**
@@ -71,7 +71,7 @@ You pass if you can find both on your fork's GitHub page: the commit in the comm
 - [14.7 JSON and REST APIs, "Where does the key go?"](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/json-and-rest-apis/#where-does-the-key-go). What an environment variable is.
 - [Field guide F0, Keys on your computer](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f0-keys-on-your-computer). Read from the paragraph that starts "Ask the agent for the full path" to the one that starts "Then start the AI app": opening the Terminal app, moving into a folder with `cd`, setting an environment variable, and why a new terminal window doesn't have it. The rest of F0 is about the book's lab.
 
-**Outside the book** (it doesn't show installing Wrangler on its own): [Install and update Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/). In every step from Step 01 on, Wrangler is installed with the step's other packages, so this is only for the version check.
+**Outside the book** (it shows Wrangler, the CLI that `cf` replaces): [Cloudflare CLI: get started](https://developers.cloudflare.com/cf/get-started/). In every step from Step 01 on, `cf` is installed with the step's other packages, so this is only for the version check.
 
 ### 3. Reading TypeScript
 
@@ -195,7 +195,7 @@ One row: `Karachi Foods | 500`. `WHERE` removes order 12 (total 50) before the r
 <details>
 <summary>Check your answers</summary>
 
-Locally from `.dev.vars` (ignored by git; commit `.dev.vars.example` with placeholders instead). In production from a secret set with `wrangler secret put NEON_URL`. If you pushed a real key, **rotate it first**: make a new key and revoke the old one. Deleting the commit isn't enough, because your fork is public and the key may already have been copied.
+Locally from `.dev.vars` (ignored by git; commit `.dev.vars.example` with placeholders instead). In production from a secret set with `cf workers secrets update NEON_URL`. If you pushed a real key, **rotate it first**: make a new key and revoke the old one. Deleting the commit isn't enough, because your fork is public and the key may already have been copied.
 
 </details>
 
@@ -205,7 +205,7 @@ Locally from `.dev.vars` (ignored by git; commit `.dev.vars.example` with placeh
 - [Field guide F0, Keys on your computer](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f0-keys-on-your-computer). Keys in files git ignores, out of the chat and out of the agent's sight.
 - [Field guide F1, "The words you will meet"](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#the-words-you-will-meet). What `.dev.vars` is.
 - [17.8 How do you put a connector online safely?, "Where do the secrets live?"](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/securing-a-remote-server/#where-do-the-secrets-live). Secrets once the server is deployed.
-- [Field guide F6, "Secrets"](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#secrets). Setting a deployed Worker's secrets with Wrangler.
+- [Field guide F6, "Secrets"](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#secrets). Setting a deployed Worker's secrets (the book shows Wrangler's commands; with `cf` they are `cf workers secrets`).
 
 **Outside the book** (it covers making new keys after a leak, in F0 and chapter 18, but not cleaning a key out of a public repo's history): [GitHub: Removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
 
@@ -249,12 +249,14 @@ Your fork of the bootcamp, cloned locally and added, with your GitHub fork, to a
 
 ## Build it with Claude Code
 
+> 🧭 **The [Panaversity AI Method](../docs/panaversity-ai-method.md).** This step is its step 2: you set up the environment you use for every step that follows.
+
 **1. Fork and clone the repo with GitHub Desktop.** Follow [Set up: fork, clone and sync](../README.md#set-up-fork-clone-and-sync) in the main README. That is the first part of check 1 (Git and GitHub).
 
 **2. Set up your Claude project and start a thread.** Follow [How we work](../README.md#how-we-work-local-first-human-in-the-loop), steps 2 and 3: create a project, add your local `learn-mcp` folder and your GitHub fork, write the project instructions (including "never commit or push"), and add the bootcamp's skills to your Claude account: install Anthropic's `mcp-server-dev` plugin under **Customize → Plugins**, or upload the skills under **Customize → Skills** (step-by-step in [Built-in skills](../README.md#built-in-skills)). Then start a thread and paste this prompt. That is check 7 in practice.
 
 ```text
-I'm starting the CCDV-F Bootcamp. Before we change anything, check my setup: run node --version, npm --version, git --version and npx wrangler --version, and tell me if any of them is missing, or if Node.js is older than version 24. Then tell me which of the bootcamp's skills (build-mcp-server, build-mcp-app, build-mcpb) you can use here and what each one is for, in one sentence each. Don't edit any files yet, and never commit or push.
+I'm starting the CCDV-F Bootcamp. Before we change anything, check my setup: run node --version, npm --version, git --version and npx cf --version, and tell me if any of them is missing, or if Node.js is older than 24.22.1. Then tell me which of the bootcamp's skills (build-mcp-server, build-mcp-app, build-mcpb) you can use here and what each one is for, in one sentence each. Don't edit any files yet, and never commit or push.
 ```
 
 > 💡 **Tip: keep your computer awake.** When Claude works in your local folder, it works on your computer, so a long run or a scheduled task stops if the computer goes to sleep. In Claude Desktop, open **Settings → Desktop app** and turn on **Keep computer awake**. Two limits: closing a laptop's lid still puts it to sleep, and cloud sessions don't need this setting. For a job that must keep running with the lid closed, use a cloud session on your GitHub fork instead ([How we work](../README.md#how-we-work-local-first-human-in-the-loop), step 5).
@@ -274,8 +276,9 @@ Create step-00-readiness-check/NOTES.md (leave README.md alone, because it belon
 Step 00 isn't graded and needs no screenshots. Before you start Step 01, make sure that:
 
 - [ ] Your fork exists, is cloned with GitHub Desktop, and is added, with your GitHub fork, to a Claude project whose instructions say never to commit or push
-- [ ] `node` (version 24 or later), `npm`, `git` and `npx wrangler` all print a version
+- [ ] `node` (version 24 or later), `npm`, `git` and `npx cf` all print a version
 - [ ] You passed all seven checks, or read the lessons for the ones you didn't and passed them on a second try
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] `step-00-readiness-check/NOTES.md` is committed in GitHub Desktop and pushed to your fork, with the tag `step-00-done`
 
 ## References

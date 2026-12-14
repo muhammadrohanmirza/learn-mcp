@@ -105,12 +105,14 @@ Every earlier step taught one technology on the same sales server, with the prom
 
 ## Build it with Claude Code
 
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+
 Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)). The prompts here are shorter than in earlier steps on purpose: you make more of the decisions.
 
 **1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 20 code into `step-21-capstone-mcp-app/` as a starting skeleton.**
 
 ```text
-Copy my step-20 code into step-21-capstone-mcp-app/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .wrangler/, dist/ and .dev.vars. Then rename the Worker in the wrangler config to learn-mcp-step-21 so it deploys alongside my earlier steps instead of replacing them, run npm install, and confirm the project still builds. Don't change any features yet.
+Copy my step-20 code into step-21-capstone-mcp-app/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .cloudflare/, .wrangler/, dist/ and .dev.vars. Then rename the Worker in cloudflare.config.ts to learn-mcp-step-21 so it deploys alongside my earlier steps instead of replacing them, run npm install, and confirm the project still builds. Don't change any features yet.
 ```
 
 **2. Switch to plan mode and design the product.**
@@ -166,6 +168,152 @@ Help me write CLIENT.md for a real small business, or a classmate playing one: d
 - claude.ai and Claude Desktop (primary)
 - ChatGPT (custom MCP server)
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+
+**1.** A capstone brief asks for inventory tools, purchase-order screens and per-company data. A student adds Queues, Workflows, Events and pgvector "to show everything". How is this judged? *Choose one.*
+
+- **A.** Well, if each extra has its own tests and passes in CI
+- **B.** Badly, because every extra must answer a client need and be justified
+- **C.** Neutrally, because only the core rows are ever graded in the capstone
+- **D.** Well, as long as each technology works in both Claude and ChatGPT
+
+**2.** The client needs "answers to supplier-terms questions, with the source". Which requirement row does this make core rather than extra? *Choose one.*
+
+- **A.** Background work with Queues, because answers take a long time
+- **B.** Durable Objects, because answers must be strongly consistent
+- **C.** Search by meaning with citations, as it answers from documents
+- **D.** Skills over MCP, because the answers follow a fixed procedure
+
+**3.** A purchase order is drafted over several messages and must never be lost between them. Which extra fits, and why? *Choose one.*
+
+- **A.** A Durable Object per user, for small state that must be consistent
+- **B.** Workers KV, because drafts are read-mostly and can be a minute stale
+- **C.** A Workflow, because a draft is a job with ordered steps and a status
+- **D.** A Queue, because each line of the draft is independent background work
+
+**4.** The capstone client's customers don't use Claude, only ChatGPT, which lacks the Tasks extension. What should the capstone do for long reorder reports? *Choose one.*
+
+- **A.** Ask the client to move its customers to Claude, where Tasks works
+- **B.** Send progress notifications and partial rows while one call runs
+- **C.** Stream the report into a widget as its rows arrive
+- **D.** Plan a fallback with plain start and status tools
+
+**5.** A student's capstone evaluation is 25 realistic prompts. Which record makes the results useful to the client? *Choose one.*
+
+- **A.** The expected tool and screen per prompt, and the result in each client
+- **B.** A pass rate per client, and the count of failed prompts for each
+- **C.** The expected tool per prompt, with pass or fail from a run in Claude
+- **D.** The result in each client per prompt, with a note on how it looked
+
+**6.** The brief says "one large retailer requires its own database". Which design answers it with least change to the tools? *Choose one.*
+
+- **A.** A separate Postgres schema per retailer, selected in each tool's query
+- **B.** A dedicated Neon database for the retailer behind the tenant router
+- **C.** A separate set of tools for the retailer with its own names
+- **D.** Shared tables with stricter row-level security for the retailer's rows
+
+**7.** A student writes `CLIENT.md` with discovery notes, a proposal and a price. What else must it include to support a handover? *Choose one.*
+
+- **A.** An architecture diagram of every Cloudflare binding
+- **B.** A recorded demo of each tool working in Claude
+- **C.** The client's acceptance tests, with their results
+- **D.** A list of every technology the student considered and rejected
+
+**8.** Deep into a long capstone session, Claude Code's context is nearly full and it starts losing track of earlier decisions. The learner wants to keep working on the same task. What should they do? *Choose one.*
+
+- **A.** Run `/clear`, which empties the context but carries over a summary of the decisions
+- **B.** Keep going, since Claude Code holds the whole session in its context window anyway
+- **C.** Start a new session and paste the full transcript in, so that nothing is left out
+- **D.** Run `/compact` with what to keep, and write lasting decisions into `NOTES.md`
+
+**9.** A student wants to add Events to the capstone because "managers might like alerts". The client never asked. What should the student write in NOTES.md? *Choose one.*
+
+- **A.** A design for the alert events, with their payload schemas and topics
+- **B.** A copy of the Events step's README, so the grader can follow it
+- **C.** A cost estimate for running Events at the client's expected volume
+- **D.** Why it's left out, or the need, cost and fallback if it's added
+
+**10.** The capstone's tools take a `supplierId` argument chosen by the model. One supplier belongs to another company. What must the server do? *Choose one.*
+
+- **A.** Look it up in the caller's company only, else say "not found"
+- **B.** Trust the ID, because the model only sees the caller's suppliers
+- **C.** Return the supplier with its company name, so the model can warn the user
+- **D.** Accept the ID if the supplier is active, and log each lookup
+
+**11.** How should the student set the price in the capstone's `CLIENT.md`? *Choose one.*
+
+- **A.** From the lowest price of any similar product found online, so the client can't find a cheaper option
+- **B.** From the client's value and the real cost of serving each company, with limits that cover it
+- **C.** From the hours the build took, multiplied by an hourly rate, with nothing added for running costs
+- **D.** Leave the price out for now, as the client should suggest one after seeing the demo
+
+**12.** What should the capstone's architecture diagram show? *Choose one.*
+
+- **A.** The Worker, each store and what it holds, the tenant boundary, sign-in and the fallbacks
+- **B.** The folder tree of the project, with each source file and the tests that cover each one
+- **C.** Only the parts the client will see: Claude, ChatGPT and the widgets that appear in them
+- **D.** Every Cloudflare product, including ones the capstone doesn't use, to show the options
+
+**13.** A requirement says, "Reorders over a set amount need a manager's approval, which may take days." Which piece fits? *Choose one.*
+
+- **A.** A Queue, with a consumer that retries the reorder every hour until a manager approves it
+- **B.** A Durable Object holding the reorder in memory until a manager approves
+- **C.** One long tool call that waits for the manager to reply in the chat before placing the order
+- **D.** A Workflow whose step waits for the approval event and re-checks the approver first
+
+**14.** Two clerks scan stock for the same item at the same moment, and the count must stay right. Stock levels are business records. Which design fits? *Choose one.*
+
+- **A.** A Durable Object per warehouse as the only copy of the stock, never written to Neon
+- **B.** Workers KV with one key per item, so every copy of the Worker can read the count quickly
+- **C.** Change the count in Neon inside a transaction, so that concurrent scans apply in order
+- **D.** A counter in the Worker's memory, written to Neon once every minute
+
+**15.** The client asks for a tool that lets the model run any SQL, for ad hoc questions. What should the student offer? *Choose one.*
+
+- **A.** The SQL tool, connected as the owner role, so that every question the client has can be answered
+- **B.** Fixed, parameterized read tools for the questions they ask, plus a skill to combine them
+- **C.** The SQL tool, with a list of banned words such as `DROP` and `DELETE` that it refuses to run
+- **D.** The SQL tool, but only for admins, as they can be trusted with any query they choose to run
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all fifteen</summary>
+
+**1. B.** The capstone grades judgment: extras earn their place only with a client need. (A) and (D) reward volume, and (C) misreads the rubric. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.5 When is a connector worth writing?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/built-in-custom-skill-or-connector/)
+
+**2. C.** When the product answers from documents, cited search becomes core. (A), (B) and (D) don't address grounded answers. *Domain 6, Prompt and Context Engineering (6.4 Grounding and Source Citation). Read:* [19.15 What if the policies do not answer the question?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/answers-that-cite-or-abstain/)
+
+**3. A.** Small per-user state that must be consistent fits a Durable Object. (B) can lose a change between messages, (C) and (D) are for jobs and background work. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
+
+**4. D.** Plan a fallback for an extension a client doesn't support. (A) moves the problem onto the client's customers, (B) keeps the work inside one long call, and (C) still holds one request open for the whole report. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [20.1 What is an MCP extension?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/what-an-mcp-extension-is/)
+
+**5. A.** A useful eval records expected and actual results per prompt, per client. (B) counts failures without saying which, (C) covers only one client and leaves out the expected screen, and (D) records results with nothing to compare them against. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+
+**6. B.** The tenant router hides the tier from the tools. (A) makes every tool choose the schema, (C) multiplies code, and (D) keeps shared tables, which doesn't meet the requirement. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [19.7 Shared tables, or a database per company?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/three-ways-to-keep-data-apart/)
+
+**7. C.** Acceptance tests and their results let the client check the work against what it asked for. (A) describes the build without proving it, (B) shows a demo but not the client's own criteria, and (D) belongs in NOTES.md, if anywhere. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
+
+**8. D.** Compacting replaces the history with a summary you can steer, and decisions written to a file survive any session. (A) is wrong because `/clear` starts over with no summary, (B) is wrong because the window is finite, and (C) refills the context with the same problem. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.5 Context, sessions and choosing the effort](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/context-sessions-effort/)
+
+**9. D.** Each extra is justified by need, cost and fallback, or its absence explained in a line. (A) designs the feature without justifying it, (B) copies material the grader already has, and (C) gives the cost alone, without the need or a fallback. *Domain 8, Tools and MCP (8.3 Capability Mechanism Selection). Read:* [17.5 When is a connector worth writing?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/built-in-custom-skill-or-connector/)
+
+**10. A.** Every lookup is scoped to the caller's company, and a foreign row looks missing. (B) trusts the model, (C) leaks, and (D) checks status, not ownership. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
+
+**11. B.** A price must cover what each company costs to serve and reflect the value, and plan limits keep the costs in check. (A) ignores costs and value, (C) ignores running costs, and (D) skips a required part of the handover. *Domain 5, Model Selection and Optimization (5.3 Cost Diagnosis and Optimization). Read:* [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
+
+**12. A.** The diagram explains how the product works and where each company's data lives, for the client and the grader. (B) shows the code layout, not the architecture, (C) hides the server, and (D) adds noise. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [20.15 How do the pieces fit together?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/)
+
+**13. D.** One job with ordered steps and a long wait is what Workflows are for. (A) is for many independent messages, not waiting for a decision, (B) is for small consistent state, and memory isn't where waiting work belongs, and (C) times out. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [20.14 How does a program sign in with no person?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/)
+
+**14. C.** Stock levels are business records, so they belong in Neon, where transactions keep concurrent changes correct. (A) makes a Durable Object the business database, which it isn't, (B) can lose a change, since KV is eventually consistent, and (D) keeps state in memory. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [19.1 Why move the data out of the code?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/why-a-database-now/)
+
+**15. B.** Fixed SQL with parameters keeps the model to queries someone wrote and reviewed. (A) gives the model full power, (C) relies on a filter that is easy to get around, and (D) still lets any text become a query. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [19.3 How do you read SQL an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/reading-sql/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
@@ -184,6 +332,8 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing at least three different screens chosen from intent in **Claude** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] A demo video of up to three minutes is recorded, and its link is in NOTES.md
+- [ ] **Required reading:** you read [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/) and the three pages after it, and `NOTES.md` says in a short paragraph which service you would sell first, to whom, and at what price per result
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-21-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)
 - [ ] Submitted once through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6), or your response there updated: fork URL, the last step you completed and its live server URL (see [SUBMITTING.md](../SUBMITTING.md#8-submit-your-work))
 
@@ -196,4 +346,4 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 
 ---
 
-← [Step 20: Billing and Distribution: Charging for Your Server and Listing It](../step-20-billing-and-distribution/) · [Roadmap](../README.md#roadmap)
+← [Step 20: Billing and Distribution: Charging for Your Server and Listing It](../step-20-billing-and-distribution/) · [Roadmap](../README.md#roadmap) · [Step 22: Know the Exam](../step-22-know-the-exam/) →

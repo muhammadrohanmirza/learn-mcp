@@ -84,13 +84,13 @@ When a step is finished, deployed and tested, and its screenshots are committed 
 
 Check the tag appears under **Tags** on your fork's GitHub page.
 
-Use the tag names `step-01-done`, `step-02-done` … `step-21-done`. The grader reviews the code at your tag, so make sure everything for the step is committed before you tag.
+Use the tag names `step-01-done`, `step-02-done` … `step-24-done`. The grader reviews the code at your tag, so make sure everything for the step is committed before you tag.
 
 Tags are final: never move or delete a tag you have pushed, because the grader may already be reviewing it. If you need to fix something after tagging, commit the fix, add a new tag with a version suffix (for example `step-01-done-v2`) the same way, and push it. The grader reads the highest version of each step's tag.
 
 ## 7. Keep secrets out of git
 
-- Store secrets with `wrangler secret put`, and keep local values in `.dev.vars`. The repo's `.gitignore` already keeps `.dev.vars`, `node_modules/` and `.wrangler/` out of git, so don't remove those lines.
+- Store secrets with `cf workers secrets update`, and keep local values in `.dev.vars`. The repo's `.gitignore` already keeps `.dev.vars`, `node_modules/`, `.cloudflare/` and `.wrangler/` out of git, so don't remove those lines.
 - Never commit `.dev.vars`, API keys, database connection strings or tokens. Commit a `.dev.vars.example` with placeholder values instead.
 - If you commit a secret by accident, **rotate it right away** (create a new key or password). Deleting the commit isn't enough, because your fork is public.
 
@@ -100,11 +100,15 @@ You submit **once**, through the form, and your work is judged from your fork. S
 
 **📝 Submission form: [https://forms.gle/u1m8F7UjDJxk3J9M6](https://forms.gle/u1m8F7UjDJxk3J9M6)**
 
+Taking part in the [FDE Hackathon](docs/fde-hackathon.md)? This is the same form. Submissions close on **Sunday 17 January 2027, 11:59 PM (PKT)**.
+
 **Before you submit, for every step you finished, your fork has:**
 
 - the step's code, committed and pushed, with its `step-NN-done` tag;
 - the step's screenshots, saved in the step's folder as **`claude.png`** (the step working in claude.ai or Claude Desktop) and **`chatgpt.png`** (the same thing in ChatGPT). The step's submission checklist says what they must show. If a step needs more than one picture for a client, add more files with clear names, such as `claude-2.png`. Crop out anything private (email addresses, other chats, keys) before you commit them, because your fork is public. Commit them before you tag the step;
 - the step's `NOTES.md`, with its live `/mcp` URL at the top and, for a milestone step, the link to its defence video (see [Defend your project](#10-defend-your-project)).
+
+The exam-preparation steps 22 to 24 are different: they deploy nothing, so they need no screenshots and no live URL, only the files their submission checklists list, in their `work/` folders. If you finished them, enter `24` as the last step you completed, and give the live URL of your step 21 server (or your latest server step).
 
 **The form asks for:**
 
@@ -131,13 +135,17 @@ Each step is graded out of 10. A step passes at 7, and the grader reviews the co
 | Builds what the step asks | 2 | Everything in the step's **What you will build** and **Submission checklist** is there, inside the remote MCP server |
 | Design and code quality | 1 | Clear tool names, descriptions and schemas, correct annotations, recoverable errors, no state kept in the Worker's memory, readable code |
 | Security and tenant isolation | 2 | No secrets in git, inputs validated, every data access scoped to the signed-in user and their company (from step 4), and from step 7 the cross-tenant suite passes and the step's tenant-isolation checklist item is met |
-| NOTES.md | 1 | A short explanation, in your own words, of what you built, the choices you made and how to run it |
+| NOTES.md | 1 | A short explanation, in your own words, of what you built, the choices you made and how to run it, plus the three [reflection](docs/take-charge-of-your-own-learning.md#after-each-step-reflect) lines: what you learned, what was hard and how you got past it, and what you will learn next on your own |
 
 **Project defence (steps 4, 8, 10, 15, 18 and 21):** these steps end a milestone, and each needs a recorded defence (section 10) as well as the points above. The defence is pass or fail. A step that needs one doesn't pass without it, however many points it scores, and it doesn't pass if the defence shows you can't explain your own code. A failed defence can be re-recorded once.
 
 **Automatic fail for the step:** any way for one company to reach another company's data (or, from step 20, to change another company's plan or usage), a committed secret that wasn't rotated, a server that can't be reached at the URL you gave for it, or code copied from another student.
 
-**Capstone (step 21)** is graded out of 20: the 10 points above, plus up to 10 more: every Core row of the requirements table (3), extras that are justified and kept simple, with no technology added without a client need (2), the evaluation results (2), CLIENT.md with the client's acceptance tests (1), the architecture and handover notes (1) and the demo video (1). It passes at **14 of 20**, with at least 7 of the first 10. The automatic fails above apply to the capstone too, whatever its total: a cross-tenant leak, an unrotated committed secret, an unreachable server, copied code, or (if you built billing) a way for one company to get another's plan or be charged for another's usage. The capstone also needs its project defence, which is separate from the three-minute demo video: the demo shows the product to a client, and the defence explains the code to the grader.
+**Exam preparation (steps 22 to 24)** is graded pass or fail, not out of 10, and is not part of the hackathon judging. A step passes when every item in its submission checklist is in its folder, done honestly: the work marked "without AI" written by you, every score matching its screenshot or scorer output, and the step 22 scorer's tests passing. Meeting the readiness gate is not required to pass step 24; an honest plan to meet it is. A step fails if you copy a question from the book's sample exam or from the mocks into a file you wrote (your `work/` files or `NOTES.md`) or into an AI chat, or if a score is invented. The mock files that come with the bootcamp in `step-24-timed-practice/` don't count. These steps don't change how steps 1 to 21 are graded, and the practice questions at the end of every step are not graded at all.
+
+**Capstone (step 21)** is graded out of 20: the 10 points above, plus up to 10 more: every Core row of the requirements table (3), extras that are justified and kept simple, with no technology added without a client need (2), the evaluation results (2), CLIENT.md with the client's acceptance tests (1), the architecture and handover notes (1) and the demo video (1). It passes at **14 of 20**, with at least 7 of the first 10. The automatic fails above apply to the capstone too, whatever its total: a cross-tenant leak, an unrotated committed secret, an unreachable server, copied code, or (if you built billing) a way for one company to get another's plan or be charged for another's usage. The capstone also needs its project defence, which is separate from the three-minute demo video: the demo shows the product to a client, and the defence explains the code to the grader. The capstone is complete only when `NOTES.md` also has the required-reading paragraph: after reading [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/) and the three pages after it, which service you would sell first, to whom, and at what price per result. It earns no points, but a capstone without it is returned as incomplete.
+
+**The ranking.** Graded forks are listed, by grade out of 1000, in the **[Official All Pakistan FDE and AI-Native Startup Founders Ranking](RANKING.md)**, with the date each was graded. The detailed feedback from The AI Examination Board stays private to you.
 
 ## 10. Defend your project
 
