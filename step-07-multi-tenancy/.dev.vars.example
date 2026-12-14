@@ -1,0 +1,10 @@
+# Copy to .dev.vars for local development with `wrangler dev` and `npm run db:migrate`.
+# Never commit .dev.vars or real secrets.
+BETTER_AUTH_SECRET=replace-with-32-plus-char-random-secret
+# Neon Postgres connection string for your dev branch (e.g. step-07-dev locally, step-07 in Hyperdrive):
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/neondb?sslmode=require
+# Optional dedicated enterprise tenant database URLs for `npm run db:migrate:all`
+# (never commit real connection strings; pattern: <HYPERDRIVE_BINDING_NAME>_DATABASE_URL):
+# ENTERPRISE_RETAILER_HYPERDRIVE_DATABASE_URL=postgresql://USER:PASSWORD@ENTERPRISE-HOST/neondb?sslmode=require
+# Optional in local dev; recommended in production to pin canonical issuer/resource URL:
+# BETTER_AUTH_URL=https://learn-mcp-step-07.<your-subdomain>.workers.dev
